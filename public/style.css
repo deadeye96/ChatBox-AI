@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:#eaf0fb;background:#0b1220;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 75% 5%,#172b48 0,#0b1220 40%); }
+button,textarea{font:inherit}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr;max-width:1600px;margin:auto}
+.sidebar{background:rgba(10,17,30,.82);border-right:1px solid #1d2a3d;padding:27px 19px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;font:800 20px Manrope,sans-serif;letter-spacing:-.6px;margin:0 0 34px 7px}
+.brand-icon,.welcome-icon{display:grid;place-items:center;background:linear-gradient(135deg,#8b7bff,#4b9eff);color:white;box-shadow:0 8px 28px #6575ff40}
+.brand-icon{width:34px;height:34px;border-radius:11px;font-size:20px}
+.new-chat{width:100%;border:1px solid #35445d;background:#17243a;color:#f3f6ff;border-radius:10px;padding:12px;text-align:left;cursor:pointer;font-weight:600;transition:.2s}
+.new-chat:hover,.suggestion:hover{border-color:#8294ff;background:#1b2b46}
+.side-label,.tip-title{font-size:10px;letter-spacing:1.5px;color:#77869d;font-weight:700;margin:35px 8px 13px}
+.assistant-card{display:flex;align-items:center;gap:11px;padding:12px 10px;background:#141f31;border:1px solid #26354b;border-radius:10px}
+.assistant-card strong,.assistant-card small{display:block}.assistant-card strong{font-size:12px}.assistant-card small{font-size:11px;color:#8291a8;margin-top:4px}
+.online-dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#48d6a0;box-shadow:0 0 10px #48d6a077;flex:none}
+.sidebar-bottom{margin-top:auto}.tip-title{margin-left:0;margin-bottom:8px}.sidebar-bottom p{font-size:12px;line-height:1.7;color:#8795aa;margin:0 0 25px}
+.sidebar-foot{border-top:1px solid #202c3e;padding-top:16px;color:#62718a;font-size:10px}
+.chat-panel{min-width:0;min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;border-bottom:1px solid #1c2a3d;background:#0c1524a8;backdrop-filter:blur(14px)}
+.status{font-size:12px;color:#9aa9bd;display:flex;align-items:center;gap:9px}.status-divider{color:#52627a}
+.clear-btn{border:0;background:transparent;color:#8797ae;font-size:12px;cursor:pointer;padding:8px}.clear-btn:hover{color:#fff}
+.mobile-brand{display:none;font:800 16px Manrope,sans-serif}
+.conversation{width:min(900px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:42px 35px 20px;overflow-y:auto}
+.welcome{margin:auto 0;max-width:680px;width:100%;align-self:center;padding:15px 0 35px}
+.welcome-icon{width:49px;height:49px;border-radius:16px;font-size:27px;margin-bottom:25px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#91a0ff;font-weight:700;margin:0 0 13px}
+h1{font:800 clamp(34px,5vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-2.4px;margin:0;color:#f4f7ff}
+h1 span{background:linear-gradient(90deg,#9d91ff,#6cbcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-copy{font-size:14px;line-height:1.7;color:#91a0b6;max-width:440px;margin:18px 0 29px}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.suggestion{min-height:76px;text-align:left;position:relative;border:1px solid #26364d;background:#111e30;border-radius:12px;padding:13px 15px 12px 43px;color:#e8efff;cursor:pointer;transition:.2s}
+.suggestion>span{position:absolute;left:15px;top:14px;color:#a69cff;font-size:17px}
+.suggestion b,.suggestion small{display:block}.suggestion b{font-size:12px;font-weight:600}.suggestion small{font-size:11px;color:#8392a9;margin-top:5px}
+.messages{display:flex;flex-direction:column;gap:21px;padding:10px 0 25px}
+.message{display:flex;gap:12px;align-items:flex-start;max-width:100%;animation:appear .2s ease}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.avatar{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:#28385b;color:#b8b0ff;font-size:15px}
+.message.user{flex-direction:row-reverse}.message.user .avatar{background:#28507b;color:#d4eaff}
+.bubble{max-width:min(690px,calc(100% - 45px));font-size:14px;line-height:1.75;color:#dce5f4;white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 0}
+.message.user .bubble{background:#1b2b42;border:1px solid #2c405d;border-radius:14px;padding:10px 14px}
+.message.error .bubble{color:#ffb9b9}
+.typing{display:flex;gap:5px;padding:12px 2px}.typing i{width:6px;height:6px;background:#9c9cff;border-radius:50%;animation:bounce 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.composer-wrap{width:min(820px,calc(100% - 50px));margin:0 auto;padding:12px 0 20px}
+.composer{display:flex;align-items:flex-end;gap:12px;background:#142137;border:1px solid #35445f;border-radius:17px;padding:12px 12px 12px 18px;box-shadow:0 14px 45px #0003;transition:border .2s}
+.composer:focus-within{border-color:#7d83ed}
+textarea{resize:none;max-height:150px;min-height:25px;flex:1;background:transparent;border:0;outline:0;color:#f2f5ff;font-size:14px;line-height:1.6;padding:3px 0}
+textarea::placeholder{color:#7f8da4}
+.send-btn{width:36px;height:36px;border:0;border-radius:11px;background:linear-gradient(135deg,#8e7cff,#5c9fff);color:#fff;font-size:23px;cursor:pointer;display:grid;place-items:center;flex:none;transition:.2s}
+.send-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.send-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.disclaimer{text-align:center;color:#687992;font-size:10px;margin:11px 0 0}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:60px;padding:0 18px}.mobile-brand{display:block}.status{margin-left:auto;margin-right:12px;font-size:11px}.conversation{padding:28px 19px 12px}.welcome{padding:10px 0 25px}.suggestions{grid-template-columns:1fr}.suggestion{min-height:65px}.composer-wrap{width:calc(100% - 30px)}h1{letter-spacing:-1.5px}}
